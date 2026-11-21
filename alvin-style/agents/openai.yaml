@@ -1,0 +1,5 @@
+interface:
+  display_name: "Alvin_style"
+  short_description: "为个人网页、演示、科研图表与科普动画统一雾蓝配色、微软雅黑和排版"
+  brand_color: "#626FB0"
+  default_prompt: "用 $alvin-style 将这个主题做成可放进网页或演示文稿的图表示例。"

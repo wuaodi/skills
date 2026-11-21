@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fira_style"
+  short_description: "为个人网页、演示、科研图表与科普动画统一雾紫配色、微软雅黑和排版"
+  brand_color: "#84658A"
+  default_prompt: "用 $fira-style 将这个主题做成可放进网页或演示文稿的图表示例。"
