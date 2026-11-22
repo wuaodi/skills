@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alvin_style · 雾蓝视觉手册</title>
+<html lang="zh-CN" data-relation="peer"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alvin_style · 雾蓝视觉手册</title>
 <style>
-:root{--deep:#434F88;--wash:#D6DCF3;--mist:#F1F3FA;--main:#626FB0;--aux:#357361;--third:#806E86;--aux-wash:#E7F2ED;--third-wash:#F2EEF4; --ink:#293348;--paper:#fff;--grid:#D7DFE6;--axis:#657381;--title:2rem;--body:1.5rem;--label:1.333333rem;font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
+:root{--deep:#434F88;--wash:#D6DCF3;--mist:#F1F3FA;--main:#626FB0;--aux:#A2675F;--third:#806E86;--aux-wash:#FBEEEC;--third-wash:#F2EEF4; --ink:#293348;--paper:#fff;--grid:#D7DFE6;--axis:#657381;--title:2rem;--body:1.5rem;--label:1.333333rem;font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;font-size:var(--body);letter-spacing:.025rem;line-height:1.4}
 button,input,select,output{font:inherit;letter-spacing:inherit}button,select{cursor:pointer}button{background:#fff;color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 h1,h2{font-size:var(--title);line-height:1.25;letter-spacing:.033333rem}h3{font-size:var(--body)}h1,h2,h3,p,figure{margin:0}a{color:inherit}.wrap{width:min(92%,1420px);margin:auto}
@@ -49,9 +49,15 @@ table{border-collapse:collapse;width:100%}th,td{padding:.5rem .85rem;text-align:
 .figure-groups .chip i{height:28px}
 @media(max-width:900px){.home-colors,.figure-groups{grid-template-columns:1fr;gap:1rem}}
 @media(max-width:550px){.compact-chips{gap:.5rem}.figure-groups .palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.relation-switch{margin:.75rem 0 1rem}
+#table .sin-head{border-bottom:3px solid var(--main)}
+#table .cos-head{border-bottom:2px dashed var(--aux)}
+[data-relation="peer"] #table .cos-head{border-bottom:3px solid var(--aux)}
+[data-relation="peer"] .series-legend i[data-k="cos"],[data-relation="peer"] .instrument:not(:has(#wave-mono:checked)) .legend i[data-k="cos"]{border-top:3px solid var(--aux)}
+[data-relation="peer"] #bar .legend i[data-k="cos"]{border:0;background:var(--aux)}
 </style></head><body><header class="header"><div class="head wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 26 34 10M5 32 36 16" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="12" r="3.5" fill="currentColor"/></svg>Alvin_style</a><nav class="nav"><a href="#guide">配色</a><a href="#samples">图表</a><a href="#type">排版</a></nav></div></header>
-<main class="wrap"><section class="hero" id="home"><div class="intro"><h1>鸢尾雾蓝</h1><p>浅靛青底上，鸢尾雾蓝实线标出纵分量，松绿虚线标出横分量。拖动角度，观察圆点和方点怎样沿两条曲线移动。</p><div id="ramp" class="ramp" aria-label="主题色阶"></div></div>
-<figure class="instrument"><div class="plate"><div class="wave-heading"><h3 id="wave-title">一个转角，两个分量</h3><label class="mono-switch small"><input id="wave-mono" type="checkbox" aria-controls="wave wave-legend">单色预览</label></div><svg id="wave" class="plot" role="img" aria-labelledby="wave-title" aria-describedby="wave-desc"></svg><div id="wave-legend" class="legend"></div></div><div class="controls"><button type="button" id="play">▶ 播放</button><label for="angle" class="small">角度</label><input type="range" id="angle" min="0" max="360" step="1" value="30" aria-label="旋转角度"><output id="angle-value" class="small" for="angle">30°</output></div><figcaption id="wave-desc" hidden>圆的纵分量对应实线圆点，横分量对应虚线方点。拖动滑块或播放可查看两条轨迹。</figcaption></figure></section>
+<main class="wrap"><section class="hero" id="home"><div class="intro"><h1>鸢尾雾蓝</h1><p id="relation-note" aria-live="polite">并列展示横向与纵向分量。两条曲线同宽，雾蓝圆点和松绿方点分别对应两路数据。</p><div class="switch relation-switch" role="group" aria-label="示例配色关系"><button type="button" data-view="peer" aria-pressed="true">并列</button><button type="button" data-view="comparison" aria-pressed="false">对照</button></div><div id="ramp" class="ramp" aria-label="主题色阶"></div></div>
+<figure class="instrument"><div class="plate"><div class="wave-heading"><h3 id="wave-title">一个转角，两个分量</h3><label class="mono-switch small"><input id="wave-mono" type="checkbox" aria-controls="wave wave-legend">单色预览</label></div><svg id="wave" class="plot" role="img" aria-labelledby="wave-title" aria-describedby="wave-desc"></svg><div id="wave-legend" class="legend"></div></div><div class="controls"><button type="button" id="play">▶ 播放</button><label for="angle" class="small">角度</label><input type="range" id="angle" min="0" max="360" step="1" value="30" aria-label="旋转角度"><output id="angle-value" class="small" for="angle">30°</output></div><figcaption id="wave-desc" hidden>圆的纵分量对应实线圆点，横分量对应方点。拖动滑块或播放可查看两条轨迹。</figcaption></figure></section>
 <section id="guide" class="band">
 <div class="section-head"><h2>报告主页配色</h2></div>
 <div class="home-colors">
@@ -63,10 +69,11 @@ table{border-collapse:collapse;width:100%}th,td{padding:.5rem .85rem;text-align:
 <div id="palette" class="figure-groups"></div></details>
 <p class="note">点击色块可复制色值。</p></section>
 <section id="samples" class="band"><div class="section-head"><h2>角度采样与统计</h2><div class="switch" role="tablist" aria-label="图表示例"><button type="button" role="tab" id="tab-flow" aria-controls="flow" aria-selected="true" tabindex="0">流程图</button><button type="button" role="tab" id="tab-line" aria-controls="line" aria-selected="false" tabindex="-1">折线图</button><button type="button" role="tab" id="tab-bar" aria-controls="bar" aria-selected="false" tabindex="-1">柱状图</button><button type="button" role="tab" id="tab-table" aria-controls="table" aria-selected="false" tabindex="-1">数据表</button></div></div>
-<div id="flow" class="panel" role="tabpanel" aria-labelledby="tab-flow"><h3>从一个转角到两类图表</h3><div class="flow" id="network"><svg id="links" aria-hidden="true"></svg><div class="flow-node" data-id="src" style="grid-area:src;--edge:#657381;--fill:#EFF2F4"><h3>角度采样</h3><p>每 5° 取样<br>当前转角 <strong id="node-deg">30°</strong></p></div><div class="flow-node" data-id="sine" style="grid-area:sine;--edge:#626FB0;--fill:#D6DCF3"><h3>纵向分量</h3><p>sin θ = <strong id="node-sin">0.500</strong></p></div><div class="flow-node" data-id="cosine" style="grid-area:cosine;--edge:#357361;--fill:#E7F2ED"><h3>横向分量</h3><p>cos θ = <strong id="node-cos">0.866</strong></p></div><div class="flow-node" data-id="fuse" style="grid-area:fuse;--edge:#806E86;--fill:#F2EEF4"><h3>对齐并求均值</h3><p>保留两路分量<br>均值 <strong id="node-mean">0.683</strong></p></div><div class="flow-node" data-id="trace" style="grid-area:trace;--edge:#657381;--fill:#FFFFFF"><h3>绘制折线</h3><p>按角度连接各采样点</p></div><div class="flow-node" data-id="bins" style="grid-area:bins;--edge:#657381;--fill:#FFFFFF"><h3>分组统计</h3><p>按角度区间计算均值</p></div></div></div>
+<div class="switch relation-switch" role="group" aria-label="示例配色关系"><button type="button" data-view="peer" aria-pressed="true">并列</button><button type="button" data-view="comparison" aria-pressed="false">对照</button></div>
+<div id="flow" class="panel" role="tabpanel" aria-labelledby="tab-flow"><h3>从一个转角到两类图表</h3><div class="flow" id="network"><svg id="links" aria-hidden="true"></svg><div class="flow-node" data-id="src" style="grid-area:src;--edge:#657381;--fill:#EFF2F4"><h3>角度采样</h3><p>每 5° 取样<br>当前转角 <strong id="node-deg">30°</strong></p></div><div class="flow-node" data-id="sine" style="grid-area:sine;--edge:#626FB0;--fill:#D6DCF3"><h3>纵向分量</h3><p>sin θ = <strong id="node-sin">0.500</strong></p></div><div class="flow-node" data-id="cosine" style="grid-area:cosine;--edge:var(--aux);--fill:var(--aux-wash)"><h3>横向分量</h3><p>cos θ = <strong id="node-cos">0.866</strong></p></div><div class="flow-node" data-id="fuse" style="grid-area:fuse;--edge:#806E86;--fill:#F2EEF4"><h3>对齐并求均值</h3><p>保留两路分量<br>均值 <strong id="node-mean">0.683</strong></p></div><div class="flow-node" data-id="trace" style="grid-area:trace;--edge:#657381;--fill:#FFFFFF"><h3>绘制折线</h3><p>按角度连接各采样点</p></div><div class="flow-node" data-id="bins" style="grid-area:bins;--edge:#657381;--fill:#FFFFFF"><h3>分组统计</h3><p>按角度区间计算均值</p></div></div></div>
 <div id="line" class="panel" role="tabpanel" aria-labelledby="tab-line" hidden><h3>一个周期内的分量与均值</h3><div class="legend series-legend"></div><svg class="plot" id="lines" role="img" aria-label="正弦、余弦及二者算术均值随角度变化，墨蓝灰竖虚线为当前角度"></svg><p class="note">每 5° 采样一次，线型和点形对应同一系列。点选绘图区可改变当前角度。</p></div>
 <div id="bar" class="panel" role="tabpanel" aria-labelledby="tab-bar" hidden><div id="stats-head"><h3>各角度区间的平均分量</h3><label class="bin-control small">区间宽度 <select id="bin-width"><option value="60">60°</option><option value="90">90°</option></select></label></div><div class="legend series-legend"></div><svg class="plot" id="bars" role="group" aria-label="按角度区间分组的有符号均值柱图"></svg><p class="bin-detail" id="bin-detail" aria-live="polite"></p><p class="note" id="bin-note"></p></div>
-<div id="table" class="panel" role="tabpanel" aria-labelledby="tab-table" hidden><h3>典型角度的采样值</h3><table aria-label="典型角度的正弦、余弦和平均值"><thead><tr><th scope="col">角度</th><th scope="col">sin θ</th><th scope="col">cos θ</th><th scope="col" class="focuscol">均值</th></tr></thead><tbody id="rows"></tbody></table><p class="note">点击角度可在动画中定位。数值保留三位小数。</p></div></section>
+<div id="table" class="panel" role="tabpanel" aria-labelledby="tab-table" hidden><h3>典型角度的采样值</h3><table aria-label="典型角度的正弦、余弦和平均值"><thead><tr><th scope="col">角度</th><th scope="col" class="sin-head">sin θ</th><th scope="col" class="cos-head">cos θ</th><th scope="col" class="focuscol">均值</th></tr></thead><tbody id="rows"></tbody></table><p class="note">点击角度可在动画中定位。数值保留三位小数。</p></div></section>
 <section id="type" class="band types"><div><h2>字体与间距</h2><p class="small">中英文和数字统一使用微软雅黑。图表按放入 PPT 后的实际尺寸核对。</p></div><table aria-label="排版规范"><thead><tr><th>层级</th><th>字号</th><th>字距加宽</th><th>行距</th></tr></thead><tbody><tr><td>标题</td><td>24 pt</td><td>0.4 pt</td><td>1.25 倍</td></tr><tr><td>正文</td><td>18 pt</td><td>0.3 pt</td><td>1.4 倍</td></tr><tr><td>说明</td><td>16 pt</td><td>0.2 pt</td><td>1.4 倍</td></tr></tbody></table></section></main><footer class="foot wrap"><span>Alvin_style · 雾蓝</span><a href="#home">回到动画</a></footer><div id="toast" class="toast small" role="status"></div>
 <script>const style={
   "slug": "alvin-style",
@@ -77,7 +84,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:.5rem .85rem;text-align:
   "guide": "#A5B0CE",
   "input": "neutral",
   "out": "third",
-  "note": "浅靛青底上，鸢尾雾蓝实线标出纵分量，松绿虚线标出横分量。拖动角度，观察圆点和方点怎样沿两条曲线移动。",
+  "note": "并列展示横向与纵向分量。两条曲线同宽，雾蓝圆点和松绿方点分别对应两路数据。",
   "tokens": {
     "main": {
       "name": "鸢尾雾蓝",
@@ -86,10 +93,16 @@ table{border-collapse:collapse;width:100%}th,td{padding:.5rem .85rem;text-align:
       "use": "核心模块与主系列"
     },
     "aux": {
+      "name": "灰珊瑚",
+      "line": "#A2675F",
+      "wash": "#FBEEEC",
+      "use": "主体与参照中的参照对象"
+    },
+    "peer": {
       "name": "松绿",
       "line": "#357361",
       "wash": "#E7F2ED",
-      "use": "第一辅助色、对照系列"
+      "use": "同等地位的系列或并行分支"
     },
     "third": {
       "name": "灰紫",
@@ -121,7 +134,7 @@ const $=id=>document.getElementById(id);
 const T=style.tokens,series=[
  {key:'sin',name:'sin θ',color:T.main.line,width:3.2,shape:'circle'},
  {key:'cos',name:'cos θ',color:T.aux.line,width:2.5,wash:T.aux.wash,shape:'square'},
- {key:'mean',name:'两者均值',color:T.third.line,width:2.4,wash:T.third.wash,shape:'diamond'}
+ {key:'mean',name:'两者均值',color:T.third.line,width:2.4,dash:'2 6',wash:T.third.wash,shape:'diamond'}
 ];
 function sample(deg){
  const rad=deg*Math.PI/180,sin=Math.sin(rad),cos=Math.cos(rad);
@@ -165,7 +178,7 @@ for(const [target,items] of [
 function palette(mode){
  const paletteRoot=$('palette');
  paletteRoot.replaceChildren();
- for(const [heading,colors] of [['主系列、对照与强调',[T.main,T.aux,T.accent]],['数据扩展',[T.third,T.neutral,T.lake]]]){
+ for(const [heading,colors] of [['主体、并列与对照',[T.main,T.peer,T.aux]],['数据扩展与局部强调',[T.third,T.neutral,T.lake,T.accent]]]){
   const group=document.createElement('section'),title=document.createElement('h3'),grid=document.createElement('div');
   title.textContent=heading;grid.className='palette';group.append(title,grid);
   for(const c of colors){
@@ -190,7 +203,7 @@ document.addEventListener('click',async e=>{
 let angle=30,hero=null,plot=null,playing=false,frame=0,clock=0;
 function buildWave(){
  const g=$('wave'),bounds=initializeSvg(g);if(!bounds)return;const {w,h}=bounds;
- const cosine=$('wave-mono').checked?{...series[1],color:T.main.line}:series[1];
+ const cosine=$('wave-mono').checked?{...series[1],color:T.main.line,dash:'8 5'}:series[1];
  const waves=[series[0],cosine];
  $('wave-legend').style.setProperty('--aux',cosine.color);
  const r=Math.min((h-55)/2,w*.125),cx=r+9,cy=h*.46,left=2*r+Math.min(48,w*.09),right=w-7;
@@ -199,12 +212,12 @@ function buildWave(){
  for(const deg of [0,90,180,270,360]){const x=left+(right-left)*deg/360;svgLine(g,x,cy-r,x,cy+r,style.guide,1,'2 6');}
  for(const s of waves){
   const pts=Array.from({length:181},(_,i)=>{const a=i*2;return [(left+(right-left)*a/360).toFixed(2),(cy-r*sample(a)[s.key]).toFixed(2)].join(' ');});
-  linePath(g,'M'+pts.join(' L'),s.color,s.width,s.key==='cos'?'8 5':null);
+  linePath(g,'M'+pts.join(' L'),s.color,s.width,s.dash);
  }
  label(g,left,cy+r+29,'0°','start');if(right-left>200)label(g,(left+right)/2,cy+r+29,'180°');label(g,right,cy+r+29,'360°','end');
  const cursor=svgLine(g,0,cy-r,0,cy+r,'#657381',1,'3 4');
  const radius=svgLine(g,cx,cy,0,0,'#657381',1.5);
- const xPart=svgLine(g,cx,cy,0,cy,cosine.color,cosine.width,'6 3'),yPart=svgLine(g,0,0,0,0,T.main.line,3.2);
+ const xPart=svgLine(g,cx,cy,0,cy,cosine.color,cosine.width,cosine.dash),yPart=svgLine(g,0,0,0,0,T.main.line,3.2);
  const circlePoint=marker(g,series[0],0,0,4.5),foot=marker(g,cosine,0,0,4);
  const dots=waves.map(s=>marker(g,s,0,0,5));
  hero={cx,cy,r,left,right,cursor,radius,xPart,yPart,circlePoint,foot,dots};updateAngle(angle);
@@ -253,7 +266,7 @@ function buildLines(){
  for(const deg of (w<470?[0,180,360]:[0,60,120,180,240,300,360]))label(g,x(deg),base+32,deg+'°',deg===0?'start':deg===360?'end':'middle');
  for(const s of series){
   const rows=[...samples,endpoint];const d='M'+rows.map(v=>x(v.deg).toFixed(2)+' '+y(v[s.key]).toFixed(2)).join(' L');
-  linePath(g,d,s.color,s.width,s.key==='cos'?'8 5':s.key==='mean'?'2 6':null);
+  linePath(g,d,s.color,s.width,s.dash);
   for(const v of rows.filter(p=>p.deg%60===0))marker(g,s,x(v.deg),y(v[s.key]),4.4);
  }
  const cursor=svgLine(g,x(angle),top,x(angle),base,'var(--ink)',1,'3 4');plot={cursor,x};
@@ -320,6 +333,21 @@ tabs.forEach((b,i)=>{b.onclick=()=>selectTab(i);b.onkeydown=e=>{
  e.preventDefault();selectTab(next);tabs[next].focus();
 };});
 for(const [id,fn] of [['wave',buildWave],['network',buildFlow],['lines',buildLines],['bars',buildBars]])new ResizeObserver(fn).observe($(id));
-buildWave();selectTab(0);
+function setRelation(mode){
+ const parallel=mode==='peer',token=parallel?T.peer:T.aux;
+ const root=document.documentElement;
+ root.dataset.relation=mode;
+ root.style.setProperty('--aux',token.line);
+ root.style.setProperty('--aux-wash',token.wash);
+ Object.assign(series[1],{
+  color:token.line,width:parallel?series[0].width:2.5,
+  dash:parallel?null:'8 5',wash:parallel?null:token.wash
+ });
+ $('relation-note').textContent=parallel?style.note:'以纵向分量为主体，横向分量作为参照。雾蓝实线表示主体，稍细的灰珊瑚虚线表示参照。';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+ buildWave();buildLines();buildBars();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setRelation(b.dataset.view));
+setRelation('peer');selectTab(0);
 
 </script></body></html>
