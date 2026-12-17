@@ -20,11 +20,12 @@ header { background:var(--plum); color:white }
 /* 题名与正文 */
 main { padding:46px 0 64px }
 article { min-width:0 }
-h1,h2 { font-family:var(--song); font-weight:800; line-height:1.35; text-wrap:balance }
+h1,h2,h3 { font-family:var(--song); font-weight:800; line-height:1.35; text-wrap:balance }
 h1 { font-size:38px; margin:0 0 10px }
 .meta,figcaption,.note,footer { color:var(--gray); font-size:var(--small); line-height:1.62 }
 .meta { display:flex; gap:3px 18px; flex-wrap:wrap; margin-bottom:22px }
 h2 { font-size:25px; margin:35px 0 10px }
+h3 { font-size:22px; margin:24px 0 8px }
 p { margin:0; text-align:start; text-wrap:pretty; overflow-wrap:anywhere }
 p+p { margin-top:.7em }
 a { color:var(--plum); text-underline-offset:.21em; text-decoration-thickness:1px; overflow-wrap:anywhere }
@@ -44,11 +45,9 @@ tbody th { font-weight:500 }
 .num { text-align:right; font-variant-numeric:tabular-nums lining-nums }
 .note { margin-top:9px; text-align:left }
 footer { margin-top:35px; border-top:1px solid var(--line); padding-top:18px }
-h1,h2 { display:flex; align-items:baseline; gap:.42em; scroll-margin-top:1em }
+h2,h3 { display:flex; align-items:baseline; gap:.42em; scroll-margin-top:1em }
 .sec { font-family:var(--latin); font-variant-numeric:lining-nums; color:var(--plum); font-weight:600; flex:none }
 .callout { background:var(--wash); padding:16px 21px; border-radius:14px; margin-bottom:18px }
-.callout dl { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:.25em; margin:0 }
-.callout dd { margin:0; text-wrap:pretty }
 .callout strong { font-weight:700 }
 nav { display:flex; gap:36px; align-items:baseline; padding:8px 0; border-block:1px solid var(--line); font-size:var(--small) }
 nav strong { white-space:nowrap; letter-spacing:.1em }
@@ -79,7 +78,8 @@ footer strong { color:var(--ink); margin-right:.65em }
  main { padding:4mm 0 0 }
  h1 { font-size:21.5pt; margin:0 0 1.5mm }
  h2 { font-size:15.5pt; margin:3.5mm 0 1.25mm }
- h1,h2,caption { break-after:avoid }
+ h3 { font-size:13pt; margin:3mm 0 1mm }
+ h1,h2,h3,caption { break-after:avoid }
  .meta,.note,figcaption,footer { font-size:10.5pt; line-height:1.45 }
  .meta { margin-bottom:3mm }
  .callout { padding:2.5mm 4mm; margin-bottom:2.5mm }
@@ -111,43 +111,36 @@ footer strong { color:var(--ink); margin-right:.65em }
 <main>
 <article>
   <!-- 替换题名、署名、日期和导读。请同时修改 head 中的 title。 -->
-  <h1><span class="sec">1</span> <span>一页讲解稿的图文排版</span></h1>
+  <h1>一页讲解稿的图文排版</h1>
   <div class="meta">
     <span>Alvin</span>
     <time datetime="2026-12-17">2026 年 12 月 17 日</time>
     <span>通用模板</span>
   </div>
-  <!-- 导读按需选用研究问题、动机、难点、方法创新或主要结果。增删时将 dt 和 dd 成对处理。
-       只有一个重点时，可把整个 dl 换成一个 p。 -->
+  <!-- 导读只讲一件事。短标签和句中的关键短语只选一处加粗。 -->
   <div class="callout">
-    <dl>
-      <dt><strong>研究问题</strong>：</dt>
-      <dd>图表放在哪里，读者能一边读正文，一边核对细节？</dd>
-      <dt><strong>阅读难点</strong>：</dt>
-      <dd>读者翻页看图，翻回来时还得找刚才读到的那一行。</dd>
-      <dt><strong>排版建议</strong>：</dt>
-      <dd>把图表放在首次引用它的段落下方，让读者在同一页就能对照。</dd>
-    </dl>
+    <p><strong>排版建议</strong>：把图表放在首次引用它的段落下方，读者就不用翻页找图。</p>
   </div>
 
-  <!-- 目录与各节使用相同的编号和标题。href 中 # 后的内容须与对应标题的 id 一致。 -->
+  <!-- 总标题 h1 不编号。正文一级标题 h2 从 1 开始，二级标题 h3 才用 1.1 等编号。
+       目录与正文的编号和标题保持一致，href 中 # 后的内容与标题 id 对应。 -->
   <nav aria-label="目录">
     <strong>目录</strong>
     <ol role="list">
-      <li><a href="#opening"><span class="sec">1.1</span> 标题与导读</a></li>
-      <li><a href="#illustration"><span class="sec">1.2</span> 插图与图注</a></li>
-      <li><a href="#data"><span class="sec">1.3</span> 表格与来源</a></li>
+      <li><a href="#opening"><span class="sec">1</span> 标题与导读</a></li>
+      <li><a href="#illustration"><span class="sec">2</span> 插图与图注</a></li>
+      <li><a href="#data"><span class="sec">3</span> 表格与来源</a></li>
     </ol>
   </nav>
 
   <!-- 写完后连读各节正文的首句，检查它们能否串起全文的思路。 -->
   <section>
-    <h2 id="opening" tabindex="-1"><span class="sec">1.1</span> <span>标题与导读</span></h2>
+    <h2 id="opening" tabindex="-1"><span class="sec">1</span> <span>标题与导读</span></h2>
     <p>标题点明主题，导读用“翻页找图”这个例子说明图表的位置为什么重要。</p>
   </section>
 
   <section>
-    <h2 id="illustration" tabindex="-1"><span class="sec">1.2</span> <span>插图与图注</span></h2>
+    <h2 id="illustration" tabindex="-1"><span class="sec">2</span> <span>插图与图注</span></h2>
     <p>放好插图后，用图注指出最值得看的细节。图 1 比较了同一张插图的两种排法，顺着箭头就能看出哪一种需要翻页。</p>
 
     <!-- 可将整个 svg 替换为带 alt 的 img。修改图时同步更新图注和文字说明。 -->
@@ -212,7 +205,7 @@ footer strong { color:var(--ink); margin-right:.65em }
   </section>
 
   <section>
-    <h2 id="data" tabindex="-1"><span class="sec">1.3</span> <span>表格与来源</span></h2>
+    <h2 id="data" tabindex="-1"><span class="sec">3</span> <span>表格与来源</span></h2>
     <p>数据表也应紧跟引用它的段落，方便读者核对数字。比如，要知道图注印出来有多大，沿着表 1 的“图注与表注”一行读到打印栏，就能找到 10.5 pt。</p>
 
     <!-- 可选的短表。移动 focus-row 时同步修改表注。每个表的 aria-describedby 指向自己的表注。 -->
