@@ -13,8 +13,8 @@ body { background:white; color:var(--ink); margin:0; font:18px/1.8 "Microsoft Ya
 /* 通栏页眉。按主题替换栏目和领域，内栏与正文共用宽度。 */
 header { background:var(--plum); color:white }
 .bar { display:flex; align-items:center; height:56px }
-.brand { font:bold 29px/1 var(--latin); letter-spacing:-1px }
-.series { margin-left:17px; font:600 16px/1.15 var(--song); letter-spacing:.13em }
+.brand { margin-right:17px; font:bold 29px/1 var(--latin); letter-spacing:-1px }
+.series { font:600 16px/1.15 var(--song); letter-spacing:.13em }
 .field { margin-left:auto; font:16px var(--song); letter-spacing:.12em }
 
 /* 题名与正文 */
@@ -98,6 +98,7 @@ footer strong { color:var(--ink); margin-right:.65em }
 <body>
 <header>
   <div class="bar">
+    <!-- Alvin 字标可选。删去下一行，栏目名会自动左对齐。 -->
     <span class="brand">Alvin</span>
     <span class="series">论文笔记</span>
     <span class="field">版式示例</span>
