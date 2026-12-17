@@ -47,6 +47,9 @@ footer { margin-top:35px; border-top:1px solid var(--line); padding-top:18px }
 h1,h2 { display:flex; align-items:baseline; gap:.42em; scroll-margin-top:1em }
 .sec { font-family:var(--latin); font-variant-numeric:lining-nums; color:var(--plum); font-weight:600; flex:none }
 .callout { background:var(--wash); padding:16px 21px; border-radius:14px; margin-bottom:18px }
+.callout dl { display:grid; grid-template-columns:max-content minmax(0,1fr); row-gap:.25em; margin:0 }
+.callout dd { margin:0; text-wrap:pretty }
+.callout strong { font-weight:700 }
 nav { display:flex; gap:36px; align-items:baseline; padding:8px 0; border-block:1px solid var(--line); font-size:var(--small) }
 nav strong { white-space:nowrap; letter-spacing:.1em }
 nav ol { flex:1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 18px; list-style:none; margin:0; padding:0 }
@@ -114,9 +117,17 @@ footer strong { color:var(--ink); margin-right:.65em }
     <time datetime="2026-12-17">2026 年 12 月 17 日</time>
     <span>通用模板</span>
   </div>
-  <!-- 导读从动机、问题、核心结论或方法创新中选最重要的内容。本例直接给出排版建议。 -->
+  <!-- 导读按需选用研究问题、动机、难点、方法创新或主要结果。增删时将 dt 和 dd 成对处理。
+       只有一个重点时，可把整个 dl 换成一个 p。 -->
   <div class="callout">
-    <p>把图表放在第一次引用它的段落下方，读者就能一边读说明，一边对照图中的细节或表里的数字。</p>
+    <dl>
+      <dt><strong>研究问题</strong>：</dt>
+      <dd>图表放在哪里，读者能一边读正文，一边核对细节？</dd>
+      <dt><strong>阅读难点</strong>：</dt>
+      <dd>读者翻页看图，翻回来时还得找刚才读到的那一行。</dd>
+      <dt><strong>排版建议</strong>：</dt>
+      <dd>把图表放在首次引用它的段落下方，让读者在同一页就能对照。</dd>
+    </dl>
   </div>
 
   <!-- 目录与各节使用相同的编号和标题。href 中 # 后的内容须与对应标题的 id 一致。 -->
@@ -132,7 +143,7 @@ footer strong { color:var(--ink); margin-right:.65em }
   <!-- 写完后连读各节正文的首句，检查它们能否串起全文的思路。 -->
   <section>
     <h2 id="opening" tabindex="-1"><span class="sec">1.1</span> <span>标题与导读</span></h2>
-    <p>标题说清文章讲什么，导读挑出最值得读者先知道的一点。比如，这一页的标题交代了篇幅和主题，导读直接告诉读者图表放在哪里最方便对照。</p>
+    <p>标题点明主题，导读用“翻页找图”这个例子说明图表的位置为什么重要。</p>
   </section>
 
   <section>
@@ -196,7 +207,7 @@ footer strong { color:var(--ink); margin-right:.65em }
           <text x="549" y="165">就近读图</text>
         </g>
       </svg>
-      <figcaption><span class="tag">图 1</span> 虚线跨到了下一页，实线留在原页。右边的排法让读者能就近对照正文和插图。</figcaption>
+      <figcaption><span class="tag">图 1</span> 左侧的虚线表示读者要翻页找图，右侧的实线表示读者能在同一页对照图文。</figcaption>
     </figure>
   </section>
 
