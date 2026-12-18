@@ -1,5 +1,5 @@
 interface:
   display_name: "Alvin_style"
-  short_description: "用白底墨字和少量褐紫做讲解页、科研图表与演示，HTML 采用三页 A4 以内的论文式排版"
+  short_description: "为网页、演示和科研图表应用褐紫配色与微软雅黑排版，网页优先单页滚动"
   brand_color: "#603D50"
-  default_prompt: "用 $alvin-style 为这份内容设置单栏 HTML 版式和配色。"
+  default_prompt: "用 $alvin-style 为这份内容设置配色与排版。网页尽量放在一个页面中，滚动即可看全。"
